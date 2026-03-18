@@ -224,8 +224,8 @@ def sample_name_mapper(columns: list, method: str) -> dict:
         if method == "pd":
             if column.startswith("Abundance: "):
                 splited_col: str = column.split("Abundance: ")[-1]
-                group_name = splited_col.split(",")[1].strip()
-                sample_name = splited_col.split(",")[0].strip()
+                group_name = splited_col.split(",")[1].strip().replace("_", "-")
+                sample_name = splited_col.split(",")[0].strip().replace("_", "-")
                 manifest = f"{group_name}_{sample_name}"
                 res[column] = manifest
         elif method == "diann" or method == "sage":

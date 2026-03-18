@@ -35,16 +35,16 @@ def replace_defective_with_nan(
     # Extract index to replace value to Nan
 
     # PD abundance filtering
-    # Filter out Protein probability < 0.99 = Exp. q-value Combined > 0.01
+    # Filter out Protein probability < 0.99
     # Filter out unique peptides < 1
     # Filter out Combined total peptides < 2
     # Filter out Combined unique spectral count < 2
 
     filter_index = df[
-        (df["Exp. q-value: Combined"] > float(protein_probability))
-        | (df["# Unique Peptides"] < int(unique_peptides))
-        | (df["# Peptides"] < int(combined_total_peptides))
-        | (df["# PSMs"] < int(combined_spectral_count))
+        (df["protein_probability"] > float(protein_probability))
+        | (df["combined_unique_spectral_count"] < int(unique_peptides))
+        | (df["combined_total_peptides"] < int(combined_total_peptides))
+        | (df["combined_total_spectral_count"] < int(combined_spectral_count))
     ].index
 
     if filter_index.empty:
@@ -57,25 +57,15 @@ def replace_defective_with_nan(
     return res
 
 
-def column_dictionary(df: pd.DataFrame, method: str) -> dict:
-    """Get a dictionary that has group names as keys and each columns belongs to each group as values
+def column_dictionary(df: pd.DataFrame, info_cols: list[str]) -> dict:
 
-    Args:
-        df (pd.DataFrame): Subsetted dataframe containing columns with group names
-        method (str): search method. It could be pd, diann, etc.
-
-    Returns:
-        dict: It might return a dictionary {group_name: [each_column_names]}
-    """
-    res = defaultdict(list)  # use defaultdict instead of setdefault
-    if method == "pd":
-        for column_name in list(df.columns):
-            # Set key of dictionary to group. It is always on the next side of ','
-            group_name = column_name.split(",")[1].strip()
-            # Append columns to group
-            res[group_name].append(column_name)
-    else:
-        print("Please Check the Method input :(")
+    res = dict()
+    for column in list(df.columns):
+        if column not in info_cols:
+            group_name = column.split("_")[0]
+            if group_name not in res:
+                res[group_name] = list()
+            res[group_name].append(column)
 
     return res
 
