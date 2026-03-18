@@ -9,7 +9,15 @@ ADAPTOR_COL_NAME = {
         "peptide_sequence": "Stripped.Sequence",
         "precursor_quantity": "Precursor.Quantity",
         "protein_q": "Protein.Q.Value",
-    }
+    },
+    "pd": {
+        "protein_id": "Accession",
+        "protein_gene_name_description": "FASTA Title Lines",
+        "protein_probability": "Exp. q-value: Combined",
+        "combined_unique_spectral_count": "# Unique Peptides",
+        "combined_total_peptides": "# Peptides",
+        "combined_total_spectral_count": "# PSMs",
+    },
 }
 
 
