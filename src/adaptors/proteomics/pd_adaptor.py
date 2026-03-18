@@ -2,6 +2,9 @@ import pandas as pd
 from adaptors.general_adaptor import ADAPTOR_COL_NAME, sample_name_mapper
 
 
+PD_COLS = ADAPTOR_COL_NAME["pd"]
+
+
 def split_fasta_info(quantification_df: pd.DataFrame, fasta_col: str) -> dict:
     res = {"protein_name": dict(), "gene": dict(), "protein_description": dict()}
     # >sp|O95881|TXD12_HUMAN Thioredoxin domain-containing protein 12 OS=Homo sapiens OX=9606 GN=TXNDC12 PE=1 SV=1
@@ -28,17 +31,15 @@ def split_fasta_info(quantification_df: pd.DataFrame, fasta_col: str) -> dict:
 def pd_process(quantification_df: pd.DataFrame, args: dict):
     res = pd.DataFrame()
 
-    pd_cols = ADAPTOR_COL_NAME["pd"]
-
-    res["protein_id"] = quantification_df[pd_cols["protein_id"]]
-    fasta_info = split_fasta_info(quantification_df, pd_cols["protein_gene_name_description"])
-    res["protein_name"] = quantification_df[pd_cols["protein_id"]].map(fasta_info["protein_name"])
-    res["gene"] = quantification_df[pd_cols["protein_id"]].map(fasta_info["gene"])
-    res["protein_description"] = quantification_df[pd_cols["protein_id"]].map(fasta_info["protein_description"])
-    res["protein_probability"] = quantification_df[pd_cols["protein_probability"]]
-    res["combined_total_peptides"] = quantification_df[pd_cols["combined_total_peptides"]]
-    res["combined_total_spectral_count"] = quantification_df[pd_cols["combined_total_spectral_count"]]
-    res["combined_unique_spectral_count"] = quantification_df[pd_cols["combined_unique_spectral_count"]]
+    res["protein_id"] = quantification_df[PD_COLS["protein_id"]]
+    fasta_info = split_fasta_info(quantification_df, PD_COLS["protein_gene_name_description"])
+    res["protein_name"] = quantification_df[PD_COLS["protein_id"]].map(fasta_info["protein_name"])
+    res["gene"] = quantification_df[PD_COLS["protein_id"]].map(fasta_info["gene"])
+    res["protein_description"] = quantification_df[PD_COLS["protein_id"]].map(fasta_info["protein_description"])
+    res["protein_probability"] = quantification_df[PD_COLS["protein_probability"]]
+    res["combined_total_peptides"] = quantification_df[PD_COLS["combined_total_peptides"]]
+    res["combined_total_spectral_count"] = quantification_df[PD_COLS["combined_total_spectral_count"]]
+    res["combined_unique_spectral_count"] = quantification_df[PD_COLS["combined_unique_spectral_count"]]
 
     sample_name_map = sample_name_mapper(quantification_df.columns, args.method)
     for column, sample in sample_name_map.items():
