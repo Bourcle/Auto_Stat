@@ -18,6 +18,7 @@ ADAPTOR_COL_NAME = {
         "combined_total_peptides": "# Peptides",
         "combined_total_spectral_count": "# PSMs",
     },
+    "sage": {"filename": "filename", "scan_number": "scannr", "peptide": "peptide"},
 }
 
 
