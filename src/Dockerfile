@@ -8,4 +8,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-ENTRYPOINT ["python", "run_statistic_process.py"]
+ENTRYPOINT ["python", "main.py"]
